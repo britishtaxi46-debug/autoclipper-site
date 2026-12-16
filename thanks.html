@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Thanks for buying AutoClipper</title><link rel="stylesheet" href="style.css"><script src="site-config.js"></script></head>
+<body><div class="wrap">
+<nav><a class="brand" href="index.html">AutoClipper</a><a href="buy.html">Buy</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Thank you!</h1>
+<div class="card">
+  <div id="state" class="muted">Getting your license key…</div>
+  <div id="got" hidden>
+    <div>Your license key:</div>
+    <div class="key" id="key"></div>
+    <button class="button ghost" id="copy" type="button">Copy key</button>
+    <p class="muted" id="mailed"></p>
+  </div>
+</div>
+<h2>Next</h2>
+<ol class="steps">
+  <li><a href="download.html">Download AutoClipper</a> and open it.</li>
+  <li>Paste your key when it asks, and click <b>Activate</b>.</li>
+  <li>Using it on a new PC later? Paste the same key there. If both places are taken, AutoClipper lets you move it.</li>
+</ol>
+<footer>AutoClipper for Windows 10 and 11 · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></footer>
+</div>
+<script>
+(function () {
+  var server = (window.AUTOCLIPPER_SERVER || "").replace(/\/+$/, "");
+  var id = new URLSearchParams(location.search).get("session_id") || "";
+  var state = document.getElementById("state");
+  if (!server || !id) { state.textContent = "This page shows your key right after you buy. Check your email for it."; return; }
+  // Keep the order id out of the address bar and history.
+  history.replaceState(null, "", location.pathname);
+  var tries = 0;
+  function ask() {
+    fetch(server + "/order?session_id=" + encodeURIComponent(id)).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+    }).then(function (res) {
+      if (res.ok && res.data.key) {
+        state.hidden = true;
+        document.getElementById("got").hidden = false;
+        document.getElementById("key").textContent = res.data.key;
+        document.getElementById("mailed").textContent = "Copy it and keep it somewhere safe.";
+        if (res.data.email) document.getElementById("mailed").textContent = "We're also emailing it to " + res.data.email + ". Keep it somewhere safe.";
+      } else if (res.status === 402 && ++tries < 20) {
+        state.textContent = "Waiting for the payment to finish…";
+        setTimeout(ask, 3000);
+      } else {
+        state.textContent = (res.data && res.data.error) || "Couldn't get your key. It's in your email.";
+      }
+    }).catch(function () {
+      if (++tries < 20) setTimeout(ask, 3000); else state.textContent = "Couldn't reach the server. Your key is in your email.";
+    });
+  }
+  ask();
+  document.getElementById("copy").onclick = function () {
+    navigator.clipboard.writeText(document.getElementById("key").textContent);
+    this.textContent = "Copied";
+  };
+})();
+</script>
+</body></html>

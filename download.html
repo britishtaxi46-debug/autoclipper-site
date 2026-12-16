@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download AutoClipper</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+<nav><a class="brand" href="index.html">AutoClipper</a><a href="buy.html">Buy</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Download AutoClipper</h1>
+<p class="lead">For Windows 10 and 11 (64-bit). You'll need your license key from the email you got after buying.</p>
+<div class="card">
+  <a class="button" id="get" href="#" aria-disabled="true">Download</a>
+  <p class="muted" id="info" style="margin:12px 0 0">Checking for the newest version…</p>
+</div>
+<h2>Installing</h2>
+<ol class="steps">
+  <li>Open <b>AutoClipper.exe</b>. If Windows shows "Windows protected your PC", click <b>More info</b> then <b>Run anyway</b>.</li>
+  <li>Paste your license key and click <b>Activate</b>.</li>
+  <li>AutoClipper updates itself. It asks first and shows what's new.</li>
+</ol>
+<p class="muted">No key yet? <a href="buy.html">Buy AutoClipper</a>.</p>
+<footer>AutoClipper for Windows 10 and 11 · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></footer>
+</div>
+<script>
+fetch("latest.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+  var info = document.getElementById("info");
+  if (!m || !/^https:\/\//.test(m.download_url || "")) { info.textContent = "The first public version isn't out yet."; return; }
+  var get = document.getElementById("get");
+  get.href = m.download_url;
+  get.removeAttribute("aria-disabled");
+  get.textContent = "Download AutoClipper " + m.version;
+  info.textContent = Math.round(m.size / 1e6) + " MB" + (m.published ? " · released " + m.published : "");
+}).catch(function () { document.getElementById("info").textContent = "Couldn't check for the newest version. Try again in a minute."; });
+</script>
+</body></html>

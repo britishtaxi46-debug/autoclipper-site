@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy AutoClipper</title><link rel="stylesheet" href="style.css"><script src="site-config.js"></script></head>
+<body><div class="wrap">
+<nav><a class="brand" href="index.html">AutoClipper</a><a href="buy.html">Buy</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Your gameplay, edited for you.</h1>
+<p class="lead">AutoClipper finds the best moments in your recordings and turns them into Shorts, TikToks and
+YouTube videos, with captions, zooms and music. It runs on your own PC.</p>
+
+<div class="card" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+  <div>
+    <div class="price" id="price">AutoClipper</div>
+    <ul class="ticks">
+      <li>One payment, no subscription</li>
+      <li>Use it on <span id="devices">2</span> PCs, and move it to a new PC any time</li>
+      <li>Updates included</li>
+      <li>Your videos never leave your PC unless you post them</li>
+    </ul>
+  </div>
+  <div style="text-align:center">
+    <a class="button" id="buy" href="#" aria-disabled="true">Sales open soon</a>
+    <p class="muted" style="font-size:14px;margin:10px 0 0">Secure checkout by Stripe</p>
+  </div>
+</div>
+
+<h2>What it does</h2>
+<div class="grid">
+  <div class="card"><h3>Finds the highlights</h3><p>Kills, clutches and funny moments are picked out of long recordings automatically.</p></div>
+  <div class="card"><h3>Edits like a pro</h3><p>Vertical crops, captions, zooms, sounds and music, with a timeline editor when you want control.</p></div>
+  <div class="card"><h3>Long videos too</h3><p>Join your best plays into a YouTube video with transitions and scene titles.</p></div>
+  <div class="card"><h3>Posts when you say</h3><p>Send clips to your own YouTube and TikTok, or save them and post them yourself.</p></div>
+</div>
+
+<h2>After you buy</h2>
+<ol class="steps">
+  <li>Your license key appears on the next page, and we email it to you.</li>
+  <li>Download AutoClipper and open it.</li>
+  <li>Paste the key when it asks. Done.</li>
+</ol>
+<p class="muted">Needs Windows 10 or 11 (64-bit).</p>
+<footer>AutoClipper for Windows 10 and 11 · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></footer>
+</div>
+<script>
+(function () {
+  var server = (window.AUTOCLIPPER_SERVER || "").replace(/\/+$/, "");
+  if (!server) return;
+  var buy = document.getElementById("buy");
+  buy.href = server + "/buy";
+  buy.textContent = "Buy AutoClipper";
+  buy.removeAttribute("aria-disabled");
+  fetch(server + "/price").then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+    if (!p || typeof p.amount !== "number") return;
+    var money = new Intl.NumberFormat(undefined, { style: "currency", currency: p.currency.toUpperCase() }).format(p.amount / 100);
+    document.getElementById("price").innerHTML = money + " <small>one time</small>";
+    buy.textContent = "Buy for " + money;
+    if (p.devices) document.getElementById("devices").textContent = p.devices;
+  }).catch(function () {});
+})();
+</script>
+</body></html>

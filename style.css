@@ -1,0 +1,36 @@
+:root { --bg:#0b0b0f; --card:#15151c; --line:#262631; --ink:#eef0f6; --muted:#9aa0ad; --accent:#6d28ff; --accent2:#8b5cf6; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f6f6f9; --card:#ffffff; --line:#e3e3ea; --ink:#16161d; --muted:#5d6270; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+a { color:var(--accent2); }
+.wrap { max-width:880px; margin:0 auto; padding:28px 20px 60px; }
+nav { display:flex; align-items:center; gap:18px; margin-bottom:44px; }
+nav .brand { font-weight:700; font-size:19px; color:var(--ink); text-decoration:none; margin-right:auto; }
+nav a { color:var(--muted); text-decoration:none; font-size:15px; }
+nav a:hover { color:var(--ink); }
+h1 { font-size:44px; line-height:1.1; margin:0 0 14px; letter-spacing:-.02em; }
+h2 { font-size:22px; margin:36px 0 12px; }
+.lead { font-size:19px; color:var(--muted); max-width:620px; margin:0 0 30px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px; }
+.price { font-size:40px; font-weight:700; }
+.price small { font-size:16px; font-weight:400; color:var(--muted); }
+.button { display:inline-block; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:13px 26px;
+          font:600 16px "Segoe UI", system-ui, sans-serif; text-decoration:none; cursor:pointer; }
+.button:hover { background:var(--accent2); }
+.button[aria-disabled="true"] { background:var(--line); color:var(--muted); pointer-events:none; }
+.button.ghost { background:transparent; border:1px solid var(--line); color:var(--ink); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+.grid .card { padding:20px; }
+.grid h3 { margin:0 0 6px; font-size:16px; }
+.grid p { margin:0; color:var(--muted); font-size:15px; }
+ul.ticks { list-style:none; padding:0; margin:16px 0 22px; }
+ul.ticks li { padding-left:26px; position:relative; margin:6px 0; }
+ul.ticks li::before { content:"✓"; position:absolute; left:0; color:var(--accent2); font-weight:700; }
+.key { font:600 22px Consolas, "Cascadia Mono", monospace; letter-spacing:.04em; background:var(--bg); border:1px solid var(--line);
+       border-radius:10px; padding:14px 16px; margin:14px 0; word-break:break-all; user-select:all; }
+.muted { color:var(--muted); }
+ol.steps li { margin:8px 0; }
+footer { margin-top:56px; color:var(--muted); font-size:14px; }
+footer a { color:var(--muted); }
