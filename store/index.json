@@ -1,0 +1,302 @@
+{
+ "format": 1,
+ "updated": "2026-12-16",
+ "items": [
+  {
+   "kind": "extension",
+   "name": "OBS recording",
+   "description": "Start and stop OBS from Home. Finished recordings are edited automatically.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "extension",
+    "name": "OBS recording",
+    "extension": "recording"
+   }
+  },
+  {
+   "kind": "extension",
+   "name": "Director mode",
+   "description": "A step-by-step guided edit, opened from the Drop a video card.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "extension",
+    "name": "Director mode",
+    "extension": "director"
+   }
+  },
+  {
+   "kind": "extension",
+   "name": "Compilation panel",
+   "description": "An ordered bin in the Library to join clips by hand.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "extension",
+    "name": "Compilation panel",
+    "extension": "compilation"
+   }
+  },
+  {
+   "kind": "extension",
+   "name": "Publishing calendar",
+   "description": "See your scheduled posts on a calendar in Publish.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "extension",
+    "name": "Publishing calendar",
+    "extension": "calendar"
+   }
+  },
+  {
+   "kind": "extension",
+   "name": "Local AI manager",
+   "description": "Download free Ollama models and see what your PC can run.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "extension",
+    "name": "Local AI manager",
+    "extension": "manager"
+   }
+  },
+  {
+   "kind": "extension",
+   "name": "Editor chat",
+   "description": "Type what to change and the AI edits the clip.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "extension",
+    "name": "Editor chat",
+    "extension": "editor_chat"
+   }
+  },
+  {
+   "kind": "extension",
+   "name": "Weekly auto video",
+   "description": "Once a week, one video from your best recordings, saved for you to review.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "extension",
+    "name": "Weekly auto video",
+    "extension": "weekly"
+   }
+  },
+  {
+   "kind": "video_template",
+   "name": "R6 Montage \u00b7 10 min",
+   "game": "Rainbow Six Siege",
+   "description": "Ten minutes of your best rounds in the order you picked, with audio carry-over cuts and chapters.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "video_template",
+    "name": "R6 Montage \u00b7 10 min",
+    "template": {
+     "minutes": 10,
+     "scene_seconds": 35,
+     "per_recording": 3,
+     "order": "mine",
+     "transition": "Audio carry-over",
+     "scene_titles": true,
+     "captions": true,
+     "intro_outro": false,
+     "auto_publish": false,
+     "youtube_privacy": "private",
+     "shorts": 3,
+     "music": "",
+     "brand_kit": ""
+    }
+   }
+  },
+  {
+   "kind": "video_template",
+   "name": "Hype montage \u00b7 4 min",
+   "game": "",
+   "description": "Short and loud: best moments building to the biggest play, flash cuts, no captions.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "video_template",
+    "name": "Hype montage \u00b7 4 min",
+    "template": {
+     "minutes": 4,
+     "scene_seconds": 20,
+     "per_recording": 2,
+     "order": "build",
+     "transition": "Flash",
+     "scene_titles": true,
+     "captions": false,
+     "intro_outro": false,
+     "auto_publish": false,
+     "youtube_privacy": "private",
+     "shorts": 3,
+     "music": "",
+     "brand_kit": ""
+    }
+   }
+  },
+  {
+   "kind": "video_template",
+   "name": "Clean session recap \u00b7 20 min",
+   "game": "",
+   "description": "A calm recap of a whole session in recorded order, with crossfades and scene titles.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "video_template",
+    "name": "Clean session recap \u00b7 20 min",
+    "template": {
+     "minutes": 20,
+     "scene_seconds": 90,
+     "per_recording": 4,
+     "order": "chronological",
+     "transition": "Crossfade",
+     "scene_titles": true,
+     "captions": true,
+     "intro_outro": false,
+     "auto_publish": false,
+     "youtube_privacy": "private",
+     "shorts": 3,
+     "music": "",
+     "brand_kit": ""
+    }
+   }
+  },
+  {
+   "kind": "video_template",
+   "name": "Top plays countdown \u00b7 6 min",
+   "game": "",
+   "description": "Best first, quick dips to black between plays, plus five Shorts.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "video_template",
+    "name": "Top plays countdown \u00b7 6 min",
+    "template": {
+     "minutes": 6,
+     "scene_seconds": 25,
+     "per_recording": 2,
+     "order": "best",
+     "transition": "Dip to black",
+     "scene_titles": true,
+     "captions": true,
+     "intro_outro": false,
+     "auto_publish": false,
+     "youtube_privacy": "private",
+     "shorts": 5,
+     "music": "",
+     "brand_kit": ""
+    }
+   }
+  },
+  {
+   "kind": "video_template",
+   "name": "CS2 round highlights \u00b7 8 min",
+   "game": "CS2",
+   "description": "Kills and clutches round by round, audio carry-over cuts, captions on.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "video_template",
+    "name": "CS2 round highlights \u00b7 8 min",
+    "template": {
+     "minutes": 8,
+     "scene_seconds": 30,
+     "per_recording": 3,
+     "order": "chronological",
+     "transition": "Audio carry-over",
+     "scene_titles": true,
+     "captions": true,
+     "intro_outro": false,
+     "auto_publish": false,
+     "youtube_privacy": "private",
+     "shorts": 3,
+     "music": "",
+     "brand_kit": ""
+    }
+   }
+  },
+  {
+   "kind": "look",
+   "name": "R6 Shorts \u00b7 clean",
+   "game": "Rainbow Six Siege",
+   "description": "Sharp gameplay layout, TikTok captions in the lower third, prep phase cut.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "look",
+    "name": "R6 Shorts \u00b7 clean",
+    "settings": {
+     "caption_style": "TikTok",
+     "caption_position": "Bottom",
+     "layout": "band",
+     "cut_prep": true,
+     "cut_menus": true,
+     "cut_deaths": true
+    }
+   }
+  },
+  {
+   "kind": "look",
+   "name": "Valorant hype",
+   "game": "Valorant",
+   "description": "Bold pop captions, action window layout, tight cuts, buy phase cut.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "look",
+    "name": "Valorant hype",
+    "settings": {
+     "caption_style": "Bold Pop",
+     "caption_position": "Bottom",
+     "layout": "action",
+     "cut_style": "Tight",
+     "cut_prep": true
+    }
+   }
+  },
+  {
+   "kind": "look",
+   "name": "CS2 minimal",
+   "game": "CS2",
+   "description": "Small clean subtitles, crop to fill, freeze time cut.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "look",
+    "name": "CS2 minimal",
+    "settings": {
+     "caption_style": "Subtitle",
+     "caption_position": "Bottom",
+     "layout": "crop",
+     "cut_prep": true
+    }
+   }
+  },
+  {
+   "kind": "look",
+   "name": "Facecam streamer",
+   "game": "",
+   "description": "Facecam on top, game below, one word at a time.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "look",
+    "name": "Facecam streamer",
+    "settings": {
+     "caption_style": "One Word",
+     "caption_position": "Middle",
+     "layout": "game"
+    }
+   }
+  },
+  {
+   "kind": "look",
+   "name": "Podcast / talking",
+   "game": "",
+   "description": "Follow the speaker, boxed subtitles, gentle cuts, no game cut rules.",
+   "author": "AutoClipper",
+   "pack": {
+    "kind": "look",
+    "name": "Podcast / talking",
+    "settings": {
+     "caption_style": "Boxed",
+     "caption_position": "Bottom",
+     "layout": "speaker",
+     "cut_style": "Gentle",
+     "cut_menus": false,
+     "cut_deaths": false
+    }
+   }
+  }
+ ]
+}
